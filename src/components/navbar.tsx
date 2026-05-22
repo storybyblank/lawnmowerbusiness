@@ -1,6 +1,7 @@
 'use client'
 
 import Link from 'next/link'
+import Image from 'next/image'
 import { usePathname } from 'next/navigation'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Menu, X } from 'lucide-react'
@@ -21,9 +22,16 @@ export default function Navbar() {
   return (
     <header className="sticky top-0 z-50 backdrop-blur-sm border-b" style={{ background: 'rgba(10,10,10,0.95)', borderColor: 'rgba(255,184,28,0.15)' }}>
       <nav className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-        <Link href="/" className="flex flex-col leading-none group">
-          <span className="font-black text-white text-base tracking-tight group-hover:text-accent transition-colors">King K&apos;s</span>
-          <span className="text-[10px] font-semibold uppercase tracking-[0.18em]" style={{ color: '#FFB81C' }}>C and L LLC</span>
+        <Link href="/">
+          <Image
+            src="/logo2.png"
+            alt="King K's C&L LLC"
+            width={80}
+            height={80}
+            className="object-contain"
+            style={{ filter: 'drop-shadow(0 2px 12px rgba(255,184,28,0.50)) brightness(1.1)' }}
+            priority
+          />
         </Link>
 
         {/* Desktop */}

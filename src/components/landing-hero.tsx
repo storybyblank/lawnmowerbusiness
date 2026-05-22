@@ -1,10 +1,12 @@
 'use client'
 
 import Link from 'next/link'
+import { useEffect, useRef } from 'react'
 import { motion } from 'framer-motion'
 import { ArrowRight, Star } from 'lucide-react'
 
 const spring = { type: 'spring' as const, stiffness: 320, damping: 28 }
+const LOOP_AT = 6 // seconds
 
 function AnimatedWords({ text, className, delay = 0 }: { text: string; className?: string; delay?: number }) {
   const words = text.split(' ')
@@ -26,28 +28,46 @@ function AnimatedWords({ text, className, delay = 0 }: { text: string; className
 }
 
 export default function LandingHero() {
+  const videoRef = useRef<HTMLVideoElement>(null)
+
+  useEffect(() => {
+    const video = videoRef.current
+    if (!video) return
+    const handleTimeUpdate = () => {
+      if (video.currentTime >= LOOP_AT) {
+        video.currentTime = 0
+        video.play()
+      }
+    }
+    video.addEventListener('timeupdate', handleTimeUpdate)
+    return () => video.removeEventListener('timeupdate', handleTimeUpdate)
+  }, [])
+
   return (
     <section className="relative overflow-hidden" style={{ background: '#0a0a0a' }}>
+      {/* Full-bleed background video */}
+      <video
+        ref={videoRef}
+        autoPlay
+        muted
+        playsInline
+        className="absolute inset-0 w-full h-full object-cover"
+        style={{ opacity: 0.45 }}
+      >
+        <source src="/hero.mp4" type="video/mp4" />
+      </video>
+
+      {/* Dark overlay so text stays readable */}
+      <div className="absolute inset-0" style={{ background: 'linear-gradient(to bottom, rgba(10,10,10,0.55) 0%, rgba(10,10,10,0.75) 60%, rgba(10,10,10,0.95) 100%)' }} />
+
       {/* Gold glow blobs */}
-      <div className="pointer-events-none absolute -top-40 -right-40 w-[700px] h-[700px] rounded-full opacity-20 blur-3xl" style={{ background: 'radial-gradient(circle, #FFB81C 0%, transparent 70%)' }} />
-      <div className="pointer-events-none absolute -bottom-32 -left-32 w-[500px] h-[500px] rounded-full opacity-10 blur-3xl" style={{ background: 'radial-gradient(circle, #FFB81C 0%, transparent 70%)' }} />
+      <div className="pointer-events-none absolute -top-40 -right-40 w-[700px] h-[700px] rounded-full opacity-15 blur-3xl" style={{ background: 'radial-gradient(circle, #FFB81C 0%, transparent 70%)' }} />
       {/* Diagonal street-line texture */}
-      <div className="pointer-events-none absolute inset-0 opacity-[0.04]" style={{ backgroundImage: 'repeating-linear-gradient(45deg, #fff 0, #fff 1px, transparent 0, transparent 50%)', backgroundSize: '24px 24px' }} />
+      <div className="pointer-events-none absolute inset-0 opacity-[0.03]" style={{ backgroundImage: 'repeating-linear-gradient(45deg, #fff 0, #fff 1px, transparent 0, transparent 50%)', backgroundSize: '24px 24px' }} />
       {/* Bold vertical accent bar */}
       <div className="pointer-events-none absolute left-0 top-0 bottom-0 w-1" style={{ background: 'linear-gradient(to bottom, transparent, #FFB81C, transparent)' }} />
 
       <div className="relative max-w-6xl mx-auto px-4 sm:px-6 pt-16 pb-20 flex flex-col items-center text-center">
-
-        {/* Business name wordmark */}
-        <motion.div
-          initial={{ opacity: 0, y: -12, letterSpacing: '0.3em' }}
-          animate={{ opacity: 1, y: 0, letterSpacing: '0.18em' }}
-          transition={{ ...spring, delay: 0.0 }}
-          className="text-xs font-bold uppercase mb-6"
-          style={{ color: '#FFB81C', letterSpacing: '0.18em' }}
-        >
-          King K&apos;s C and L LLC
-        </motion.div>
 
         <motion.div
           initial={{ opacity: 0, y: 16 }}

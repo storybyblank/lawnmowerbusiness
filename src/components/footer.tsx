@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import Image from 'next/image'
 import { Phone, Mail, MapPin } from 'lucide-react'
 
 export default function Footer() {
@@ -7,8 +8,14 @@ export default function Footer() {
       <div className="max-w-6xl mx-auto px-4 sm:px-6 py-12 grid grid-cols-1 sm:grid-cols-3 gap-8">
         <div>
           <div className="mb-4">
-            <p className="font-black text-white text-xl tracking-tight">King K&apos;s</p>
-            <p className="text-xs font-bold uppercase tracking-[0.18em]" style={{ color: '#FFB81C' }}>C and L LLC</p>
+            <Image
+              src="/logo2.png"
+              alt="King K's C&L LLC"
+              width={100}
+              height={100}
+              className="object-contain"
+              style={{ filter: 'drop-shadow(0 2px 10px rgba(255,184,28,0.40)) brightness(1.1)' }}
+            />
           </div>
           <p className="text-sm leading-relaxed" style={{ color: 'rgba(255,255,255,0.45)' }}>
             Real lawn care from someone in your community. Straight prices, real work, no games. Book in 60 seconds.
